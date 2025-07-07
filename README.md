@@ -1,114 +1,107 @@
 # 🚨 VisionSentinel – Real-Time Suspicious Object Detection System
 
-An **AI-powered**, **privacy-first**, and **web-based** surveillance solution for **exam proctoring**, **public safety**, and **human-centric monitoring**.
-
-Built from scratch during **HackOrbit 2025** – MITS Gwalior  
-Team: **AIvengers**  
-Duration: 36 Hours | Repo: [ProctoVision](https://github.com/Anikesh0001/ProctoVision)
+An **AI-powered**, **privacy-first**, and **web-based** surveillance solution for **exam proctoring**, **public safety**, and **human-centric monitoring**.  
+Built during **HackOrbit 2025** by Team **AIvengers**.
 
 ---
 
-## 📌 Problem Statement
+## 🧠 Project Summary
 
-Manual proctoring and surveillance methods are inefficient, error-prone, and difficult to scale. In critical environments like **online exams**, **corporate interviews**, or **secure zones**, the need for **real-time, automated suspicious object detection** has never been more urgent.
+**Team Name:** AIvengers  
+**Hackathon:** HackOrbit 2025 – MITS Gwalior  
+**Members:**
 
----
-
-## 🎯 Our Solution: VisionSentinel
-
-A **Real-Time Object Detection** system that runs entirely in the browser using **Edge AI** with no data ever leaving the user's device. It detects predefined **suspicious objects** (e.g., phones, books, notes) and triggers instant **alerts**, while also logging each event for audit or review.
-
----
-
-## ✨ Key Features
-
-- ✅ **Real-Time Detection** using YOLO (via TensorFlow.js)
-- 🔒 **Privacy-first**: 100% in-browser, no cloud upload
-- 🔊 **Audio/Visual Alerts** for suspicious activity
-- ⚙️ **Customizable Detection** (sensitivity & object classes)
-- 📄 **Event Logging** with timestamps + export
-- 📚 **YOLO Architecture Visualizer** for educational value
+- 👨‍💻 Anikesh Kumar – Full Stack & AI Developer
+- 👩‍💻 Aishwarya G M – UI/UX & Testing Engineer
 
 ---
 
-## 🧠 Tech Stack
+## 🎯 Project Vision
 
-| Layer       | Tools Used                     |
-| ----------- | ------------------------------ |
-| Frontend    | React, Vite, TailwindCSS       |
-| AI Engine   | TensorFlow.js, COCO-SSD, YOLO  |
-| UI Features | Canvas API, HTML5, Audio API   |
-| Dev Tools   | Git, VS Code, draw.io, Netlify |
+To develop a **real-time suspicious object detection system** that runs entirely in-browser (Edge AI), triggering alerts and maintaining logs, with full user control — all without compromising privacy.
 
 ---
 
-## 🛠️ Project Structure
+## 📁 Directory Structure
 
 ```
 src/
 ├── App.tsx
 ├── main.tsx
 ├── index.css
-├── components/
-│   ├── RealTimeDetection.tsx
-│   ├── DetectionLogs.tsx
-│   ├── DetectionSettings.tsx
-│   ├── AlertBanner.tsx
-│   ├── YOLOArchitecture.tsx
-│   ├── ConceptsOverview.tsx
-│   └── BoundingBoxDemo.tsx
+├── vite-env.d.ts
+└── components/
+    ├── AlertBanner.tsx
+    ├── BoundingBoxDemo.tsx
+    ├── ConceptsOverview.tsx
+    ├── DetectionLogs.tsx
+    ├── DetectionSettings.tsx
+    ├── ObjectDetectionDemo.tsx
+    ├── PoseDetection.tsx
+    ├── RealTimeDetection.tsx
+    └── YOLOArchitecture.tsx
 ```
 
 ---
 
-## 🧪 How It Works
+## 🧩 Component Descriptions
 
-1. 📷 Access webcam using HTML5 API
-2. 🧠 Load TensorFlow.js COCO-SSD model in-browser
-3. 🎯 Detect suspicious object classes in real time
-4. 🔊 Play audio + show alert banner if matched
-5. 📄 Save event to log with timestamp + confidence
-
----
-
-## 🧭 Checkpoint-wise Hackathon Progress
-
-| Checkpoint | Milestone Achieved                     |
-| ---------- | -------------------------------------- |
-| ✅ CP1     | Project idea, repo initialized         |
-| ✅ CP2     | UI base created (React + Tailwind)     |
-| ✅ CP3     | Webcam feed + canvas overlay setup     |
-| ✅ CP4     | YOLO model loaded, boxes drawn         |
-| ✅ CP5     | Alert banner + audio alerts integrated |
-| ✅ CP6     | Detection logs system implemented      |
-| ✅ CP7     | YOLO explainer UI modules built        |
-| ✅ CP8     | Export logs feature + filtering added  |
-| ✅ CP9     | Final demo ready + PPT pitch completed |
+| File                      | Purpose                                                                |
+| ------------------------- | ---------------------------------------------------------------------- |
+| `App.tsx`                 | Main layout and router for the application                             |
+| `main.tsx`                | React entry point                                                      |
+| `index.css`               | TailwindCSS styling and global styles                                  |
+| `AlertBanner.tsx`         | Displays visual alerts and triggers sound when suspicious object found |
+| `BoundingBoxDemo.tsx`     | Interactive tool to manually draw bounding boxes                       |
+| `ConceptsOverview.tsx`    | Educational component explaining Computer Vision & Object Detection    |
+| `DetectionLogs.tsx`       | Records and displays all suspicious detections with export support     |
+| `DetectionSettings.tsx`   | Lets user choose object classes, alert preferences, thresholds         |
+| `ObjectDetectionDemo.tsx` | Demo version to simulate how object detection works                    |
+| `PoseDetection.tsx`       | Detects posture/pose to track cheating via head/movement               |
+| `RealTimeDetection.tsx`   | Main AI engine – loads model, renders webcam, and detects in real-time |
+| `YOLOArchitecture.tsx`    | Visual breakdown of how the YOLO model works                           |
 
 ---
 
-## 📸 Demo Screenshots
+## 🔧 Tech Stack
 
-> Add screenshots to `repo/images` folder:
-
-- Live webcam detection
-- Suspicious object alert banner
-- Detection logs interface
-- YOLO visualizer modules
-
----
-
-## 🚀 Future Scope
-
-- Integrate **YOLOv8** + **WebGPU acceleration**
-- Add **Twilio/Slack alerts** for remote proctoring
-- Enable **Firebase-based log dashboards**
-- Convert into a **Progressive Web App (PWA)**
-- Train custom models using **Roboflow**
+| Layer         | Tools Used                     |
+| ------------- | ------------------------------ |
+| Frontend      | React, TypeScript, TailwindCSS |
+| AI Framework  | TensorFlow.js, COCO-SSD, YOLO  |
+| Visualization | Canvas API, HTML5, Audio API   |
+| Dev Tools     | Vite, GitHub, draw.io, Netlify |
 
 ---
 
-## 📦 Installation Guide
+## 🧭 Hackathon Checkpoint Plan
+
+| CP  | Goal                        | Files Involved                                 |
+| --- | --------------------------- | ---------------------------------------------- |
+| CP0 | Kickoff & folder setup      | Project init, Tailwind setup                   |
+| CP1 | UI layout                   | `App.tsx`, `main.tsx`                          |
+| CP2 | Webcam + Canvas             | `RealTimeDetection.tsx`                        |
+| CP3 | Object Detection live       | `RealTimeDetection.tsx`                        |
+| CP4 | Alert system                | `AlertBanner.tsx`                              |
+| CP5 | Detection logs              | `DetectionLogs.tsx`                            |
+| CP6 | Concept & YOLO architecture | `ConceptsOverview.tsx`, `YOLOArchitecture.tsx` |
+| CP7 | Export logs, filter         | `DetectionLogs.tsx`                            |
+| CP8 | Final demo, polish          | README, screenshots, UI polishing              |
+
+---
+
+## 💡 How It Works
+
+1. 📷 Webcam feed accessed via HTML5
+2. 🧠 YOLO / COCO model loads via TensorFlow.js
+3. 🟩 Suspicious objects detected in real-time
+4. 🔊 Alerts triggered visually and via sound
+5. 🗂 Logs saved with timestamps and object type
+6. 🧘‍♂️ Posture changes tracked (via Pose Detection)
+
+---
+
+## 📦 Install & Run
 
 ```bash
 git clone https://github.com/Anikesh0001/ProctoVision.git
@@ -117,25 +110,56 @@ npm install
 npm run dev
 ```
 
-> Open `http://localhost:5173` in Chrome (camera permission required)
+> Visit: `http://localhost:5173` in Chrome  
+> ✅ Allow camera permissions
 
 ---
 
-## 👥 Team AIvengers – HackOrbit 2025
+## 🚀 Features
 
-- 👨‍💻 Anikesh Kumar – Full Stack & AI Developer
-- 👩‍💻 Aishwarya G M – UI/UX & Testing Engineer
+- 🎯 Real-time Object Detection (YOLO via TensorFlow.js)
+- 🔐 Privacy-first (Edge AI, no cloud)
+- 🔊 Alerts with banner + audio
+- 🗃️ Detection log history + export
+- ⚙️ User customization (object class, sensitivity)
+- 🧠 Built-in CV education (YOLO layers, concepts)
+- 🧘 Pose tracking to prevent cheating posture
 
 ---
 
-## 📃 License
+## 📸 Suggested Screenshots (Add to /images)
 
-This project was developed during HackOrbit 2025 and is open for non-commercial, educational use only.
+- Webcam detection view
+- Alert banner in action
+- Logs panel with export button
+- YOLO architecture diagram
+- Pose detection sample frame
+
+---
+
+## 🌱 Future Scope
+
+- 🤖 Upgrade to YOLOv8 + WebGPU
+- 📡 Cloud log sync using Firebase
+- 📞 Twilio/Slack alert integrations
+- 📲 PWA support for mobile proctoring
+- 🧠 Custom training support via Roboflow
+
+---
+
+## 👥 Team AIvengers
+
+- **Anikesh Kumar** – AI Developer, Backend, Integration
+- **Aishwarya G M** – UI/UX, Testing, Frontend Logic
 
 ---
 
 ## 📬 Contact
 
-- Anikesh: anikesh@example.com
-- Aishwarya: aishwarya@example.com
-- GitHub: https://github.com/Anikesh0001/ProctoVision
+- 📧 Anikesh: anikesh@example.com
+- 📧 Aishwarya: aishwarya@example.com
+- 🔗 GitHub: [https://github.com/Anikesh0001/ProctoVision](https://github.com/Anikesh0001/ProctoVision)
+
+---
+
+_Made with ❤️ for HackOrbit 2025 — Built ethically, deployed intelligently._
