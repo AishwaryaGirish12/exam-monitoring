@@ -110,6 +110,8 @@ function App() {
       setLastPoseMessage("");
       setLastSuspiciousTime(0);
       setPoseExplanation("");
+      addDetectionLog(alertType);
+
       return;
     }
 
