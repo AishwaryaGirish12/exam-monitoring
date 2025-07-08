@@ -90,6 +90,20 @@ src/
 
 ---
 
+---
+
+## 📸 Checkpoint Progress Screenshots
+
+### ✅ CP1 – UI Layout
+
+![CP1 Layout](./public/screenshots/cp1.png)
+
+### ✅ CP2 – Webcam Feed
+
+![CP2 Webcam](./public/screenshots/cp2.png)
+
+---
+
 ## 💡 How It Works
 
 1. 📷 Webcam feed accessed via HTML5
