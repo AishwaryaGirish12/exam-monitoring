@@ -94,10 +94,9 @@ src/
 
 ## 📸 Checkpoint Progress Screenshots
 
-<p align="center">
 ### ✅ CP1 – UI Layout
-  <img src="./public/screenshots/cp1.png" alt="CP1 Layout" width="600"/>
-</p>
+
+![CP1 Layout](./public/screenshots/cp1.png)
 
 ### ✅ CP2 – Webcam Feed
 
