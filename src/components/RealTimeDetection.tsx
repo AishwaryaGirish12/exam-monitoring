@@ -22,6 +22,8 @@ const RealTimeDetection = ({ settings, onDetection }) => {
   const [alertActive, setAlertActive] = useState(false);
   const [error, setError] = useState(null);
   const [cameraReady, setCameraReady] = useState(false);
+  const [multiplePersonWarning, setMultiplePersonWarning] = useState(false);
+
   const [stats, setStats] = useState({
     totalDetections: 0,
     suspiciousDetections: 0,
@@ -234,6 +236,19 @@ const RealTimeDetection = ({ settings, onDetection }) => {
         (prediction) => prediction.score >= 0.25 // Very low threshold
       );
 
+      // Check for multiple persons
+      // Check how many people are detected
+      const persons = validPredictions.filter((p) => p.class === "person");
+      const multiplePersonsDetected = persons.length > 1;
+
+      if (multiplePersonsDetected && !multiplePersonWarning) {
+        console.warn("🚨 More than one person detected!");
+        setMultiplePersonWarning(true);
+        playAlertSound();
+
+        setTimeout(() => setMultiplePersonWarning(false), 3000);
+      }
+
       console.log(`✅ Valid detections: ${validPredictions.length}`);
 
       let hasSuspiciousObject = false;
@@ -256,8 +271,15 @@ const RealTimeDetection = ({ settings, onDetection }) => {
         }
 
         // Draw bounding box - make it very visible
-        ctx.strokeStyle = isSuspicious ? "#ff0000" : "#00ff00";
-        ctx.lineWidth = isSuspicious ? 8 : 6; // Very thick lines
+        // Use red box if multiple persons are detected
+        if (prediction.class === "person" && multiplePersonsDetected) {
+          ctx.strokeStyle = "#ff0000"; // red for multiple persons
+          ctx.lineWidth = 8;
+        } else {
+          ctx.strokeStyle = isSuspicious ? "#ff0000" : "#00ff00";
+          ctx.lineWidth = isSuspicious ? 8 : 6;
+        }
+
         ctx.strokeRect(x, y, width, height);
 
         // Draw label background - larger and more visible
@@ -458,6 +480,17 @@ const RealTimeDetection = ({ settings, onDetection }) => {
             <AlertTriangle className="w-6 h-6 text-white" />
             <span className="text-white font-bold text-lg">
               ⚠️ Tab Switching Detected!
+            </span>
+            <AlertTriangle className="w-6 h-6 text-white" />
+          </div>
+        </div>
+      )}
+      {multiplePersonWarning && (
+        <div className="bg-red-700/90 border border-red-400 rounded-lg p-4 animate-pulse mb-4">
+          <div className="flex items-center justify-center space-x-3">
+            <AlertTriangle className="w-6 h-6 text-white" />
+            <span className="text-white font-bold text-lg">
+              🚨 More Than One Person Detected!
             </span>
             <AlertTriangle className="w-6 h-6 text-white" />
           </div>
