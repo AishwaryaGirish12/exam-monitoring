@@ -105,7 +105,7 @@ const RealTimeDetection = ({ settings, onDetection }) => {
       console.log("✅ Model loaded successfully");
 
       await setupCamera(); // Important: Wait for camera setup
-      setCameraReady(true);
+      
 
       setIsLoading(false);
     } catch (error) {
@@ -115,39 +115,40 @@ const RealTimeDetection = ({ settings, onDetection }) => {
     }
   };
 
-  const setupCamera = async () => {
-    try {
-      console.log("📹 Requesting camera access...");
-      const stream = await navigator.mediaDevices.getUserMedia({
-        video: {
-          width: { ideal: 640 },
-          height: { ideal: 480 },
-          facingMode: "user",
-        },
+ const setupCamera = async () => {
+  try {
+    console.log("📹 Requesting camera access...");
+    const stream = await navigator.mediaDevices.getUserMedia({
+      video: {
+        width: { ideal: 640 },
+        height: { ideal: 480 },
+        facingMode: "user",
+      },
+    });
+
+    if (videoRef.current) {
+      videoRef.current.srcObject = stream;
+
+      await new Promise((resolve) => {
+        videoRef.current.onloadedmetadata = async () => {
+          try {
+            await videoRef.current.play();
+            console.log("▶️ Video playing");
+            resolve();
+          } catch (err) {
+            console.error("❌ Autoplay error:", err);
+            setError("Camera is blocked. Click Start Detection or allow permissions.");
+          }
+        };
       });
 
-      if (videoRef.current) {
-        videoRef.current.srcObject = stream;
-        videoRef.current.onloadedmetadata = async () => {
-  console.log("✅ Video metadata loaded");
-  try {
-    await videoRef.current.play();
-    console.log("▶️ Video playing");
-    setCameraReady(true);
-  } catch (err) {
-    console.error("❌ Autoplay blocked:", err);
-    setError("Autoplay was blocked. Please click the 'Start Detection' button.");
+      setCameraReady(true);
+    }
+  } catch (error) {
+    console.error("❌ Error accessing camera:", error);
+    setError("Camera access denied. Please allow camera permissions and refresh.");
   }
 };
-
-      }
-    } catch (error) {
-      console.error("❌ Error accessing camera:", error);
-      setError(
-        "Camera access denied. Please allow camera permissions and refresh."
-      );
-    }
-  };
 
   const playAlertSound = () => {
     if (!settings.alertSound) return;
