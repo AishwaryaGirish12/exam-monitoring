@@ -128,19 +128,18 @@ const RealTimeDetection = ({ settings, onDetection }) => {
 
       if (videoRef.current) {
         videoRef.current.srcObject = stream;
-        videoRef.current.onloadedmetadata = () => {
-          console.log("✅ Video metadata loaded");
-          videoRef.current
-            .play()
-            .then(() => {
-              console.log("▶️ Video playing");
-              setCameraReady(true);
-            })
-            .catch((err) => {
-              console.error("❌ Error playing video:", err);
-              setError("Failed to start video playbook");
-            });
-        };
+        videoRef.current.onloadedmetadata = async () => {
+  console.log("✅ Video metadata loaded");
+  try {
+    await videoRef.current.play();
+    console.log("▶️ Video playing");
+    setCameraReady(true);
+  } catch (err) {
+    console.error("❌ Autoplay blocked:", err);
+    setError("Autoplay was blocked. Please click the 'Start Detection' button.");
+  }
+};
+
       }
     } catch (error) {
       console.error("❌ Error accessing camera:", error);
@@ -603,13 +602,15 @@ const RealTimeDetection = ({ settings, onDetection }) => {
             </div>
 
             <div className="relative">
-              <video
-                ref={videoRef}
-                className="w-full h-auto"
-                autoPlay
-                muted
-                playsInline
-              />
+            <video
+  ref={videoRef}
+  className="w-full h-auto"
+  muted
+  playsInline
+  // ❌ remove autoPlay
+/>
+
+
               <canvas
                 ref={canvasRef}
                 className="absolute top-0 left-0 w-full h-full pointer-events-none"
