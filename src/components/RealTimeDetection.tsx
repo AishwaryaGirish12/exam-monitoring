@@ -91,64 +91,63 @@ const RealTimeDetection = ({ settings, onDetection }) => {
   };
 
   const initializeSystem = async () => {
-    try {
-      setIsLoading(true);
-      setError(null);
-
-      console.log("🚀 Initializing TensorFlow.js...");
-      await tf.ready();
-      console.log("✅ TensorFlow.js ready, backend:", tf.getBackend());
-
-      console.log("📦 Loading COCO-SSD model...");
-      const loadedModel = await cocoSsd.load({ base: "mobilenet_v2" });
-      setModel(loadedModel);
-      console.log("✅ Model loaded successfully");
-
-      await setupCamera(); // Important: Wait for camera setup
-      
-
-      setIsLoading(false);
-    } catch (error) {
-      console.error("❌ Error initializing system:", error);
-      setError(error.message);
-      setIsLoading(false);
-    }
-  };
-
- const setupCamera = async () => {
   try {
-    console.log("📹 Requesting camera access...");
-    const stream = await navigator.mediaDevices.getUserMedia({
-      video: {
-        width: { ideal: 640 },
-        height: { ideal: 480 },
-        facingMode: "user",
-      },
-    });
+    setIsLoading(true);
+    setError(null);
 
-    if (videoRef.current) {
-      videoRef.current.srcObject = stream;
+    console.log("🚀 Initializing TensorFlow.js...");
+    await tf.ready();
+    console.log("✅ TensorFlow.js ready, backend:", tf.getBackend());
 
-      await new Promise((resolve) => {
-        videoRef.current.onloadedmetadata = async () => {
-          try {
-            await videoRef.current.play();
-            console.log("▶️ Video playing");
-            resolve();
-          } catch (err) {
-            console.error("❌ Autoplay error:", err);
-            setError("Camera is blocked. Click Start Detection or allow permissions.");
-          }
-        };
-      });
+    console.log("📦 Loading COCO-SSD model...");
+    const loadedModel = await cocoSsd.load({ base: "mobilenet_v2" });
+    setModel(loadedModel);
+    console.log("✅ Model loaded successfully");
 
-      setCameraReady(true);
-    }
+    await setupCamera(); // ⬅️ this now ensures video is ready
+
+    setIsLoading(false); // Mark system as ready
   } catch (error) {
-    console.error("❌ Error accessing camera:", error);
-    setError("Camera access denied. Please allow camera permissions and refresh.");
+    console.error("❌ Error initializing system:", error);
+    setError(error.message || "System initialization failed");
+    setIsLoading(false);
   }
 };
+
+
+ const setupCamera = async () => {
+  console.log("📹 Requesting camera access...");
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: "user", width: 640, height: 480 },
+      audio: false,
+    });
+
+    if (!videoRef.current) return;
+
+    videoRef.current.srcObject = stream;
+
+    // Wait for video metadata and attempt to play
+    await new Promise((resolve, reject) => {
+      videoRef.current.onloadedmetadata = async () => {
+        try {
+          await videoRef.current.play();
+          console.log("▶️ Video playing");
+          resolve(true);
+        } catch (err) {
+          console.error("❌ Error playing video:", err);
+          reject("Autoplay failed. Click Start Detection manually.");
+        }
+      };
+    });
+
+    setCameraReady(true);
+  } catch (err) {
+    console.error("❌ Camera setup error:", err);
+    setError("Camera access denied or autoplay blocked.");
+  }
+};
+
 
   const playAlertSound = () => {
     if (!settings.alertSound) return;
@@ -603,13 +602,13 @@ const RealTimeDetection = ({ settings, onDetection }) => {
             </div>
 
             <div className="relative">
-            <video
+           <video
   ref={videoRef}
-  className="w-full h-auto"
   muted
   playsInline
-  // ❌ remove autoPlay
+  className="w-full h-auto"
 />
+
 
 
               <canvas
